@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Using XPath</title>
+    <script type="text/javascript">
+        var BusinessCard;
+
+        async function loadXMLDoc(docURL) {
+            let doc = await fetch(docURL);
+            let response = await doc.text();
+            let xml = new DOMParser().parseFromString(response, "text/xml");
+            return xml;
+        }
+
+        function showCardData() {
+            var nameexpr = "/BusinessCard/Name";
+            var emailexpr = "/BusinessCard/email";
+
+            // ADD CODE HERE
+            // Use document.evaluate() to get the Name and email from the BusinessCard XML document
+            // Use XPathResult.ANY_TYPE as the resultType argument to document.evaluate()
+            // Use the iterateNext() method to get the first node from the result
+            // Use textContent to get the text value of the node
+            // Create a string for the name and email in the format "Name: [name]"
+            // and "Email: [email]"
+            // Display the name and email in an alert dialog box
+            // null in the evaluate() function is for the namespace resolver argument.
+            const result = document.evaluate(nameexpr, BusinessCard, null, XPathResult.ANY_TYPE);
+            const name = 'Name' + ': ' + result.iterateNext().textContent;
+
+            const emailResult = document.evaluate(emailexpr, BusinessCard, null, XPathResult.ANY_TYPE);
+            const email = 'Email' + ': ' + emailResult.iterateNext().textContent;
+
+            alert("BusinessCard Data: \n\n" + name + "\n" + email);
+        }
+
+        window.addEventListener("load", (evt) => {
+            loadXMLDoc("businesscard.xml").then(xml => BusinessCard = xml);
+
+            document.getElementById("showBCardData").addEventListener("click", () => {
+                showCardData();
+            });
+        });
+    </script>
+    <link rel="stylesheet" href="businesscard.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <button id="showBCardData">Show Business Card Data</button>
+</body>
+
+</html>
